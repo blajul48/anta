@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beyond the Flagship: ANTA</title>
-<meta name="claude:search" content="An interactive one-page website presenting an equity research report on ANTA Sports Products (2020.HK), with a BUY rating and HK$117 target. A QR code in the header and footer opens the page on a phone. Visitors scroll through the thesis, market, competition, a stakeholder map, an adjustable China criteria scoring grid, brand portfolio, forecasts, valuation, scenarios and risks. Styled in sportswear red, black and white with an athletics-track hero. A web-based investment pitch, like a scrolling presentation microsite.">
+<meta name="claude:search" content="An interactive one-page website presenting an equity research report on ANTA Sports Products (2020.HK), with a BUY rating and HK$117 target. A QR code in the header and footer opens the page on a phone. Visitors scroll through the thesis, market, competition, a stakeholder map, an adjustable China criteria scoring grid, brand portfolio, forecasts, valuation, scenarios and risks. Styled in sportswear red, black and white with an athletics-track hero. Each screen snaps like a slide with a wave-like entrance. A web-based investment pitch, like a scrolling presentation microsite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,10 +15,10 @@
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
-h2{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(32px,4.4vw,50px);font-weight:800}
 h3{font-size:24px;font-weight:700}
 p{margin:0 0 12px;max-width:68ch}
-.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .kick{color:var(--red2);font-weight:700;font-size:15px;margin-bottom:8px}
 .lead{font-size:18px;color:var(--mute);margin-top:14px}
@@ -26,6 +26,15 @@ p{margin:0 0 12px;max-width:68ch}
 .scroll{overflow-x:auto}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (min-width:900px) and (min-height:600px){html{scroll-snap-type:y mandatory;scroll-padding-top:59px}.slide{min-height:calc(100svh - 59px);display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always}.slide>.wrap{width:100%}}
+.anim .slide .wrap>*{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.anim .slide.in .wrap>*{opacity:1;transform:none}
+.anim .slide.in .wrap>:nth-child(2){transition-delay:.08s}.anim .slide.in .wrap>:nth-child(3){transition-delay:.16s}.anim .slide.in .wrap>:nth-child(4){transition-delay:.26s}.anim .slide.in .wrap>:nth-child(n+5){transition-delay:.36s}
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:2px}
+.dots button{width:22px;height:22px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--grey);opacity:.6;transition:all .25s}
+.dots button.on::after{background:var(--red);opacity:1;height:20px;border-radius:4px}
+@media (max-width:899px),(max-height:599px){.dots{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
@@ -42,6 +51,7 @@ nav .links a{flex:none;color:#cfcfcf;text-decoration:none;font-size:15px;font-we
 nav .links a:hover{color:#fff}
 nav .links a.on{color:#fff;border-bottom-color:#fff}
 </style>
+<div class="dots" id="dots" aria-label="Slides"></div>
 <nav aria-label="Sections">
   <a class="tk" href="#top">2020.HK</a>
   <div class="links" id="navlinks">
@@ -50,31 +60,31 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 </nav>
 
 <style>
-.hero{background:var(--blk);color:#fff;padding-top:clamp(36px,5vw,64px)}
+.hero{background:var(--blk);color:#fff;padding-top:clamp(24px,3.5vw,48px)}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
 .hero .course{color:#bdbdbd;font-size:15px;margin-bottom:14px}
-.hero h1{font-size:clamp(56px,10vw,132px);font-weight:800;letter-spacing:-.01em;line-height:.9}
-.hero .sub{font-size:19px;color:#d9d9d9;margin-top:16px;max-width:40ch}
+.hero h1{font-size:clamp(56px,min(8.5vw,11vh),112px);font-weight:800;letter-spacing:-.01em;line-height:.9}
+.hero .sub{font-size:18px;color:#d9d9d9;margin-top:12px;max-width:40ch}
 .call{border-left:6px solid var(--red);padding:6px 0 6px 20px}
 .call .buy{display:inline-block;background:var(--red);font:800 34px "Barlow Condensed",sans-serif;padding:2px 16px;margin-bottom:10px}
-.call .tp{font:800 clamp(44px,6vw,72px) "Barlow Condensed",sans-serif;line-height:1}
+.call .tp{font:800 clamp(44px,5vw,64px) "Barlow Condensed",sans-serif;line-height:1}
 .call .tp small{font-size:22px;font-weight:600;color:#bdbdbd;display:block;margin-bottom:4px}
 .call .tr{color:#d9d9d9;margin-top:8px}
-.track{margin-top:36px}
+.track{margin-top:22px}
 .track svg{display:block;width:100%;height:270px;overflow:visible}
-.members{color:#a9a9a9;font-size:14px;padding:18px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.members{color:#a9a9a9;font-size:14px;padding:12px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .qr{display:flex;align-items:center;gap:12px;color:#d9d9d9;font-size:14px;line-height:1.3}
-.qr svg{width:96px;height:96px;flex:none;display:block}
+.qr svg{width:84px;height:84px;flex:none;display:block}
 .qr.big svg{width:150px;height:150px}
 .figs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #333}
-.figs div{padding:16px 14px 18px 0;border-right:1px solid #333;padding-left:14px}
+.figs div{padding:10px 14px 12px 0;border-right:1px solid #333;padding-left:14px}
 .figs div:first-child{padding-left:0}.figs div:last-child{border-right:0}
 .figs b{display:block;font:800 30px "Barlow Condensed",sans-serif}
 .figs span{font-size:14px;color:#b5b5b5}
 @media(max-width:900px){.hero .top{grid-template-columns:1fr}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.figs div:nth-child(3){border-right:0}.figs div:nth-child(4){padding-left:0}}
 @media(max-width:520px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div{border-right:0!important;padding-left:0!important}}
 </style>
-<header class="hero band" id="top" style="padding-bottom:0">
+<header class="hero band slide" id="top" data-nav="top" style="padding-bottom:0">
   <div class="wrap">
     <div class="top">
       <div>
@@ -343,7 +353,7 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 .three .big small{font-size:18px;color:var(--mute);font-weight:600;margin-left:6px}
 @media(max-width:800px){.three{grid-template-columns:1fr}.three article{border-right:0;border-bottom:1px solid var(--line);padding:22px 0 10px!important}}
 </style>
-<section class="band" id="thesis">
+<section class="band slide" id="thesis">
   <div class="wrap">
     <div class="kick">Investment thesis</div>
     <h2>A high-return, cash-rich leader priced as if it were shrinking</h2>
@@ -379,7 +389,8 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 .xl{display:flex;gap:12px}.xl span{flex:1;text-align:center;font-size:14px;color:var(--mute);padding-top:6px}
 .key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-top:14px}
 .key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
-.deals{display:grid;gap:10px}
+.deals{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.deals{grid-template-columns:1fr}}
 .deal{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--bg);padding:14px 16px}
 .alt .deal{background:var(--bg)}
 .deal .y{font:800 24px "Barlow Condensed",sans-serif;color:var(--mute)}
@@ -390,7 +401,7 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 .own{display:flex;height:40px;margin-top:10px}
 .own div{display:flex;align-items:center;padding-left:10px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden}
 </style>
-<section class="band alt" id="company">
+<section class="band slide alt" id="company">
   <div class="wrap">
     <div class="kick">Company profile</div>
     <h2>A Jinjiang shoemaker that learned to run foreign brands</h2>
@@ -402,7 +413,9 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
         <div class="xl" id="revX"></div>
         <div class="key"><span><i style="background:var(--ink)"></i>ANTA brand</span><span><i style="background:var(--grey)"></i>FILA</span><span><i style="background:var(--red)"></i>All other brands</span></div>
         <div class="src">Source: Anta annual reports 2021–2025, segment information.</div>
-        <h3 style="margin-top:34px">Who controls it</h3>
+      </div>
+      <div>
+        <h3>Who controls it</h3>
         <div class="own">
           <div style="width:56.23%;background:var(--ink);color:var(--bg)">Ding family group 56.2% of votes</div>
           <div style="width:7.44%;background:var(--red);color:#fff" title="Southbound 7.4%">7.4%</div>
@@ -410,9 +423,16 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
         </div>
         <p class="src">Red: mainland investors via Southbound Stock Connect. Family trusts held by HSBC Trustee, no pledged shares disclosed. Flagship CEO resigned in July 2026; co-CEO Lai Shixian is acting head.</p>
       </div>
+    </div>
+  </div>
+</section>
+<section class="band slide alt" data-nav="company">
+  <div class="wrap">
+    <div class="kick">Company profile</div>
+    <h2>The acquisition record: FILA paid off, the latest deals have not, so far</h2>
+    <p class="lead">Anta's main skill has been to buy foreign brands and run them in China.</p>
+    <div style="margin-top:28px">
       <div>
-        <h3>The acquisition record</h3>
-        <p class="src" style="margin-bottom:14px">Anta's main skill: buy foreign brands and run them in China. The latest deals are weaker.</p>
         <div class="deals" id="deals"></div>
       </div>
     </div>
@@ -420,31 +440,33 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 </section>
 
 <style>
-.yrs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 16px}
+.yrs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 10px}
 .yrs button{min-height:44px;padding:0 18px;border:2px solid var(--ink);background:transparent;font-weight:700}
 .yrs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .mk{display:flex;height:72px}
 .mk div{display:flex;flex-direction:column;justify-content:center;padding:0 12px;color:#fff;overflow:hidden;white-space:nowrap;transition:width .4s}
 .mk b{font:800 22px "Barlow Condensed",sans-serif}
 .mk span{font-size:13px}
-.mtot{font:800 clamp(48px,7vw,84px) "Barlow Condensed",sans-serif;line-height:1}
+.mtot{font:800 clamp(44px,5.5vw,68px) "Barlow Condensed",sans-serif;line-height:1}
 .mtot small{font-size:20px;color:var(--mute);font-weight:600}
 .cagr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .cagr div{border-top:3px solid var(--c);padding-top:8px}
 .cagr b{font:800 32px "Barlow Condensed",sans-serif}
 .cagr span{display:block;font-size:14px;color:var(--mute)}
-.trends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.trends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.trends article{border-top:5px solid var(--red)}
+.trends h3{font-size:26px!important}
 .trends article{background:var(--panel);padding:18px 20px}
 .trends h3{font-size:21px;margin-bottom:6px}
 .trends p{font-size:15.5px;margin:0}
 @media(max-width:860px){.trends{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.trends{grid-template-columns:1fr}.cagr b{font-size:26px}}
 </style>
-<section class="band" id="market">
+<section class="band slide" id="market">
   <div class="wrap">
     <div class="kick">Market</div>
     <h2>Growth will be uneven: outdoor runs at three times mass sport</h2>
-    <p class="lead">Branded sports and outdoor footwear and apparel in mainland China, at retail value. Two bottom-up estimates agree within 4%; a consultancy figure of RMB 599bn uses a broader definition and is not used.</p>
+    <p class="lead">Branded sports and outdoor footwear and apparel in mainland China, at retail value; two bottom-up estimates agree within 4%.</p>
     <div class="yrs" role="group" aria-label="Year" id="yrs"></div>
     <div class="mtot" id="mtot"></div>
     <div class="mk" id="mk" style="margin-top:14px"></div>
@@ -453,7 +475,13 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
       <div style="--c:var(--ink)"><b>4.5%</b><span>Premium and fashion-sport, FILA's segment</span></div>
       <div style="--c:var(--red)"><b>8.2%</b><span>Outdoor, from 20% to 29% of the market</span></div>
     </div>
-    <div class="src">Source: authors' estimates from company and peer filings and national statistics (Appendix C). Policy backs sport participation (38.5% exercising regularly in 2025, target 40% by 2030) more than apparel: trade-in subsidies do not cover clothing.</div>
+    <div class="src">Source: authors' estimates (Appendix C). Policy backs participation (38.5% exercising regularly in 2025, 40% targeted by 2030) more than apparel.</div>
+  </div>
+</section>
+<section class="band slide" data-nav="market">
+  <div class="wrap">
+    <div class="kick">Market</div>
+    <h2>Five consumer trends decide who wins this growth</h2>
     <div class="trends">
       <article><h3>Guochao</h3><p>Gen Z favours Chinese brands and Chinese design, the "national trend".</p></article>
       <article><h3>The sinking market</h3><p>Smaller cities (下沉市场) hold much of the volume, where ANTA fights 361 Degrees and Xtep on price.</p></article>
@@ -474,6 +502,10 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 .shift .t i{position:absolute;top:0;bottom:0;left:0}
 .shift .t i.a{background:var(--line)}
 .shift .t i.b{height:10px;top:9px}
+.adv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.adv div{border-top:5px solid var(--red);padding-top:10px}
+.adv b{display:block;font:800 clamp(34px,4vw,52px) "Barlow Condensed",sans-serif;line-height:1}
+.adv span{font-size:14px;color:var(--mute);display:block;margin-top:6px}
 .forces{display:grid;gap:8px;margin-top:10px}
 .forces .r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
 .forces .m{display:flex;gap:3px}
@@ -482,11 +514,11 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 .forces .m i.on.hot{background:var(--red)}
 .forces small{grid-column:2;color:var(--mute);font-size:13.5px;margin-top:-4px}
 </style>
-<section class="band alt" id="competition">
+<section class="band slide alt" id="competition">
   <div class="wrap">
     <div class="kick">Competition</div>
     <h2>The only player with first place and a global-brand margin</h2>
-    <p class="lead">Nike and adidas earn 21–22% with about half of Anta's size, thanks to their brand premium. Li Ning, Xtep and 361 Degrees earn only 13–16%. Premium outdoor specialists are still building scale.</p>
+    <p class="lead">Nike and adidas earn 21–22% at about half Anta's size; Li Ning, Xtep and 361 Degrees only 13–16%.</p>
     <div class="two">
       <div class="chart">
         <h3>Relative market share against operating margin, China 2025</h3>
@@ -498,9 +530,27 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
         <h3>Share shift, 2020 to 2024</h3>
         <div class="shift" id="shift"></div>
         <div class="src">Grey: 2020. Bar: 2024. Euromonitor data as reported in the press.</div>
-        <h3 style="margin-top:30px">Five forces with a China lens</h3>
+        <div class="adv">
+          <div><b>~58%</b><span>ROIC in 2025 (49% without grants), against a cost of capital near 6%</span></div>
+          <div><b>+7 pts</b><span>Market share gained since 2020</span></div>
+          <div><b>23.8%</b><span>Operating margin, the highest in the chart</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band slide alt" data-nav="competition">
+  <div class="wrap">
+    <div class="kick">Competition</div>
+    <h2>Rivalry is the main threat, and the moat belongs to the group</h2>
+    <div class="two">
+      <div>
+        <h3>Five forces with a China lens</h3>
         <div class="forces" id="forces"></div>
-        <p class="src">Rivalry is the main threat: the 2026 discounting is a form of "involution". Anta's moat shows in a ROIC of about 58% (49% without grants) against a cost of capital near 6%, but it belongs to the group more than to the flagship, which grew 3.7% in 2025 at a 20.7% margin.</p>
+      </div>
+      <div>
+        <p class="lead" style="margin-top:0">The 2026 discounting is a form of "involution", and e-commerce platforms take a growing share of margins through fees and live-streaming costs.</p>
+        <p class="lead">Anta's advantage belongs to the group more than to the flagship, which grew only 3.7% in 2025 at a 20.7% margin. Growth must come from outdoor and premium: the question is how much new capital Anta can invest at those returns.</p>
       </div>
     </div>
   </div>
@@ -517,14 +567,14 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 .shd h3{font-size:30px;margin-bottom:14px}
 .shd dt{font-weight:700;font-size:14px;color:var(--mute);margin-top:12px}
 .shd dd{margin:4px 0 0;font-size:17px}
-.xj{margin-top:28px;background:var(--blk);color:#fff;padding:26px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.xj{margin-top:24px;background:var(--blk);color:#fff;padding:26px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 .xj h3{font-size:28px}
 .xj p{color:#d2d2d2;font-size:15.5px}
 .xj .pull{display:flex;align-items:center;gap:10px;font-weight:700}
 .xj .pull span{flex:1;height:10px;background:linear-gradient(90deg,var(--red) 50%,#fff 50%)}
 @media(max-width:860px){.sh,.xj{grid-template-columns:1fr}.shbtns{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="band" id="stakeholders">
+<section class="band slide" id="stakeholders">
   <div class="wrap">
     <div class="kick">Stakeholder map</div>
     <h2>In China the state is a stakeholder too</h2>
@@ -533,9 +583,15 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
       <div class="shbtns" id="shbtns" role="group" aria-label="Stakeholders"></div>
       <div class="shd" id="shd" aria-live="polite"></div>
     </div>
+  </div>
+</section>
+<section class="band slide" data-nav="stakeholders">
+  <div class="wrap">
+    <div class="kick">Stakeholder map</div>
+    <h2>One choice, two audiences</h2>
     <div class="xj">
       <div>
-        <h3>Xinjiang cotton: one choice, two audiences</h3>
+        <h3>Xinjiang cotton</h3>
         <div class="pull" style="margin-top:16px"><span></span></div>
         <div class="pull" style="justify-content:space-between;margin-top:6px;font-size:14px"><b style="color:var(--red)">Rewarded at home</b><b>Exposed in the West</b></div>
       </div>
@@ -548,18 +604,23 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 </section>
 
 <style>
-.crit{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:30px;align-items:start}
-.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:clamp(20px,3vw,36px);margin-top:20px;align-items:start}
+
+.crow{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .crow .n{font-weight:700}
 .crow .n small{font-weight:500;color:var(--mute);margin-left:6px}
-.crow .ev{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.crow .n{font-size:15px;line-height:1.25}
+.crow .ev{font-size:13.5px;color:var(--mute);line-height:1.3}
+.crow .sc{grid-column:3;grid-row:1}
+.crow .ev{grid-column:2;grid-row:1}
+@media(max-width:700px){.crow{grid-template-columns:minmax(0,1fr) auto}.crow .ev{grid-column:1/-1;grid-row:2}.crow .sc{grid-column:2}}
 .sc{display:flex;gap:4px}
-.sc button{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.sc button{width:40px;height:40px;border:1px solid var(--line);background:var(--bg);font-weight:700}
 .sc button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .sc button.orig{box-shadow:inset 0 -3px 0 var(--ink)}
 .sc button[aria-pressed=true].orig{box-shadow:inset 0 -3px 0 #fff}
 .res{position:sticky;top:76px;background:var(--blk);color:#fff;padding:26px}
-.res .s{font:800 96px "Barlow Condensed",sans-serif;line-height:.9}
+.res .s{font:800 84px "Barlow Condensed",sans-serif;line-height:.9}
 .res .s small{font-size:26px;color:#9a9a9a}
 .gauge{position:relative;height:16px;background:#2a2a2a;margin:26px 0 30px}
 .gauge i{position:absolute;left:0;top:0;bottom:0;background:var(--red);transition:width .3s}
@@ -568,7 +629,7 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 .res .dec{font:700 24px "Barlow Condensed",sans-serif;margin-top:8px}
 .res p{color:#cfcfcf;font-size:15px;margin-top:8px}
 .res button{min-height:44px;padding:0 16px;border:1px solid #fff;background:transparent;color:#fff;font-weight:600;margin-top:8px}
-.grants{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.grants{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 .gb{display:grid;gap:10px}
 .gb .r{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
 .gb .bb{display:grid;gap:3px}
@@ -576,11 +637,11 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 .gb .bb div.u{background:var(--red)}
 @media(max-width:860px){.crit,.grants{grid-template-columns:1fr}.res{position:static}}
 </style>
-<section class="band alt" id="criteria">
+<section class="band slide alt" id="criteria">
   <div class="wrap">
     <div class="kick">China criteria</div>
-    <h2>Passing the China screen, with one extra condition</h2>
-    <p class="lead">Nine criteria, scored from 1 (very unfavourable) to 5 (very favourable). At 3.5 or above we accept the valuation as it stands; below, we buy only with a margin of safety above 30%; below 2.5 we exclude. Change any score to test the decision. Our scores are underlined.</p>
+    <h2>The China screen: passed, with one extra condition</h2>
+    <p class="lead">Scores from 1 (very unfavourable) to 5 (very favourable). Change any score to test the decision; ours are underlined.</p>
     <div class="crit">
       <div id="crows"></div>
       <aside class="res" aria-live="polite">
@@ -592,10 +653,15 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
         <button id="creset" type="button">Reset to our scores</button>
       </aside>
     </div>
+  </div>
+</section>
+<section class="band slide" data-nav="criteria">
+  <div class="wrap">
+    <div class="kick">China criteria</div>
+    <h2>Information quality: grants smooth reported profit</h2>
     <div class="grants">
       <div>
-        <h3>Government grants smooth reported profit</h3>
-        <p style="margin-top:12px">Grants reached RMB 2.78bn in 2025, 3.5% of revenue and about a fifth of profit. In 2023–24 they fell when profit jumped and rose when it slowed. In 2025 both rose, so the pattern is not systematic, but we cut grants to 1.5% of sales by 2030 and quote every multiple on core profit.</p>
+        <p>Grants reached RMB 2.78bn in 2025, 3.5% of revenue and about a fifth of profit. In 2023–24 they fell when profit jumped and rose when it slowed. In 2025 both rose, so the pattern is not systematic, but we cut grants to 1.5% of sales by 2030 and quote every multiple on core profit.</p>
         <p class="src">Muddy Waters (2019) alleged hidden control of distributors. Receivable days have since fallen from 26 to 17, with no build-up such a scheme would leave. Only one of nine accounting warning signs remains unexplained.</p>
       </div>
       <div>
@@ -618,20 +684,28 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 .q .ax i.u{left:50%;background:var(--ink);color:var(--bg);justify-content:flex-end;padding-right:4px}
 .q small{color:var(--mute);font-size:14px}
 </style>
-<section class="band" id="strategy">
+<section class="band slide" id="strategy">
   <div class="wrap">
     <div class="kick">Strategy</div>
     <h2>Two cash cows fund a star born in the snow</h2>
     <p class="lead">ANTA and FILA make 79% of sales in markets growing 2–5% a year. Descente, a skiwear brand at the centre of the policy-backed ice-and-snow economy, is the star. The brands with the most growth are also those closest to the state's plans.</p>
-    <div class="two">
+    <div class="two" style="grid-template-columns:minmax(0,1fr)">
       <div class="chart">
         <h3>Brand portfolio matrix with policy stance</h3>
         <svg id="bcgSvg" role="img" aria-label="Growth-share matrix of Anta's brands"></svg>
         <div class="key"><span><i style="background:var(--red)"></i>Strongly supported by policy</span><span><i style="background:#f08d98"></i>Supported</span><span><i style="background:var(--grey)"></i>Neutral</span></div>
         <div class="src">Thresholds at 1x relative share and 5% market growth, 2025–35. Bubble size reflects 2025 sales where disclosed; smaller brands' shares are our estimates.</div>
       </div>
+    </div>
+  </div>
+</section>
+<section class="band slide alt" data-nav="strategy">
+  <div class="wrap">
+    <div class="kick">Strategy</div>
+    <h2>Five questions, ranked by the value at stake</h2>
+    <div style="margin-top:24px">
       <div>
-        <h3>The five questions: value at stake, HK$ per share</h3>
+        <h3>Value at stake between bear and bull cases, HK$ per share</h3>
         <p class="src" style="margin-bottom:6px">Bear case to the left, bull case to the right of our base value.</p>
         <div class="qs" id="qs"></div>
         <p class="src" style="margin-top:14px">5. Opportunity or value trap? An opportunity on the numbers; the trap risk lies in how the cash is used. Under a 50% payout, net cash roughly doubles to about RMB 50bn by 2030.</p>
@@ -641,7 +715,7 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 </section>
 
 <style>
-.fc{display:flex;gap:10px;align-items:flex-end;height:300px;border-bottom:2px solid var(--ink);padding-top:30px}
+.fc{display:flex;gap:10px;align-items:flex-end;height:250px;border-bottom:2px solid var(--ink);padding-top:30px}
 .fc .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 .fc .tot{text-align:center;font:700 16px "Barlow Condensed",sans-serif;margin-bottom:4px}
 .fc .m{text-align:center;font-size:12.5px;color:var(--mute);margin-bottom:4px}
@@ -655,12 +729,12 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 .cons b{font:800 26px "Barlow Condensed",sans-serif;display:block}
 .cons span{font-size:14px;color:var(--mute)}
 </style>
-<section class="band alt" id="forecasts">
+<section class="band slide alt" id="forecasts">
   <div class="wrap">
     <div class="kick">Forecasts</div>
     <h2>Revenue up RMB 29bn by 2030, and all the share gains come from the smaller brands</h2>
     <p class="lead">ANTA grows 0.8% in 2026 and 1.5% in 2027 while new management resets the brand, then about 3% a year. FILA grows about 3.5% at a 22% margin before grants. The other brands slow from 33% in 2026 (first full year of Jack Wolfskin) to 9% by 2030: the indicator to watch.</p>
-    <div class="two">
+    <div class="two" style="grid-template-columns:minmax(0,1fr)">
       <div>
         <h3>Revenue, consolidated business, RMB bn</h3>
         <div class="fc" id="fc"></div>
@@ -668,10 +742,20 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
         <div class="key"><span><i style="background:var(--ink)"></i>ANTA and FILA</span><span><i style="background:var(--red)"></i>Other brands</span><span style="color:var(--mute)">Small figures: EBIT margin before grants</span></div>
         <div class="src">Source: authors' forecasts (Table 5, Appendix F). Store paybacks: ANTA core 1.3 years, FILA and Descente under one; still below two with sales 20% lower.</div>
       </div>
+    </div>
+  </div>
+</section>
+<section class="band slide" data-nav="forecasts">
+  <div class="wrap">
+    <div class="kick">Forecasts</div>
+    <h2>Share gains at the small brands; margin given back on grants</h2>
+    <div class="two">
       <div>
         <h3>Revenue bridge 2025 to 2030, RMB bn</h3>
         <div class="bridge" id="rb"></div>
-        <h3 style="margin-top:30px">EBIT margin bridge, points</h3>
+      </div>
+      <div>
+        <h3>EBIT margin bridge, points</h3>
         <div class="bridge" id="mb"></div>
         <p class="src">Profit grows more slowly than sales, about 4% a year, by choice: cutting grants removes almost two points of margin. Free cash flow still grows about 9% a year.</p>
       </div>
@@ -685,23 +769,23 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 </section>
 
 <style>
-.wf{display:flex;gap:8px;align-items:stretch;height:320px;border-bottom:2px solid var(--ink);position:relative;margin-top:16px}
+.wf{display:flex;gap:8px;align-items:stretch;height:250px;border-bottom:2px solid var(--ink);position:relative;margin-top:16px}
 .wf .c{flex:1;position:relative}
 .wf .c i{position:absolute;left:0;right:0}
 .wf .c b{position:absolute;left:0;right:0;text-align:center;font:700 16px "Barlow Condensed",sans-serif}
 .wf .pl{position:absolute;left:0;right:0;border-top:2px dashed var(--mute);font-size:13px;color:var(--mute)}
 .wfx{display:flex;gap:8px}.wfx span{flex:1;text-align:center;font-size:13px;color:var(--mute);padding-top:6px;line-height:1.2}
 .ff{display:grid;gap:0;margin-top:16px;position:relative}
-.ff .r{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:12px;align-items:center;font-size:14.5px;min-height:34px}
-.ff .t{position:relative;height:34px}
-.ff .t .bar{position:absolute;top:11px;height:12px;background:var(--line)}
-.ff .t .dot{position:absolute;top:9px;width:16px;height:16px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
-.ff .t .lb{position:absolute;top:8px;font-size:12.5px;color:var(--mute)}
+.ff .r{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:12px;align-items:center;font-size:14px;min-height:28px;line-height:1.2}
+.ff .t{position:relative;height:28px}
+.ff .t .bar{position:absolute;top:8px;height:12px;background:var(--line)}
+.ff .t .dot{position:absolute;top:6px;width:16px;height:16px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
+.ff .t .lb{position:absolute;top:5px;font-size:12.5px;color:var(--mute)}
 .ff .t .vl{position:absolute;top:-2px;bottom:-2px;width:0}
 .ffax{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:12px}
 .ffax div{position:relative;height:22px;font-size:12.5px;color:var(--mute)}
 .ffax span{position:absolute;transform:translateX(-50%)}
-.wacc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,48px);margin-top:48px}
+.wacc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,48px);margin-top:28px}
 .steps{display:grid;gap:0;margin-top:12px}
 .steps div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .steps div b{font-weight:700}
@@ -711,18 +795,19 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 .heat th{font-weight:600;color:var(--mute);font-size:14px}
 .heat td{font-weight:700;cursor:default}
 .heat td.base{outline:3px solid var(--ink);outline-offset:-3px}
-.whose{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.whose{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.whose div{border-top:5px solid var(--red)}
 .whose div{background:var(--panel);padding:18px 20px}
-.whose b{display:block;font:800 44px "Barlow Condensed",sans-serif;line-height:1}
+.whose b{display:block;font:800 clamp(56px,7vw,96px) "Barlow Condensed",sans-serif;line-height:1;margin-bottom:8px}
 .whose span{font-size:14.5px;color:var(--mute)}
 @media(max-width:860px){.wacc{grid-template-columns:1fr}.whose{grid-template-columns:1fr}}
 @media(max-width:560px){.ff .r,.ffax{grid-template-columns:minmax(0,110px) minmax(0,1fr)}.ff .r{font-size:13px}}
 </style>
-<section class="band" id="valuation">
+<section class="band slide" id="valuation">
   <div class="wrap">
     <div class="kick">Valuation</div>
     <h2>The operating brands alone are worth 1.6 times the share price</h2>
-    <p class="lead">Sum of the parts: consolidated brands by DCF (free cash flow after leases, 2027–35, Gordon terminal value), Amer and Puma at market less a 10% holding discount, plus net cash. Terminal value is 70% of EV, inside our 55–75% range.</p>
+    <p class="lead">Brands by DCF (2027–35, Gordon terminal value at 70% of EV), Amer and Puma at market less a 10% holding discount, plus net cash.</p>
     <div class="two">
       <div>
         <h3>Sum of the parts, HK$ per share</h3>
@@ -737,6 +822,12 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
         <div class="key"><span><i style="background:var(--mute)"></i>Share price HK$82.2</span><span><i style="background:var(--red)"></i>12-month target HK$117</span><span><i style="background:var(--ink)"></i>Weighted value HK$146</span></div>
       </div>
     </div>
+  </div>
+</section>
+<section class="band slide alt" data-nav="valuation">
+  <div class="wrap">
+    <div class="kick">Valuation</div>
+    <h2>The value hangs on the discount rate, not on operations</h2>
     <div class="wacc">
       <div>
         <h3>A renminbi cost of capital</h3>
@@ -756,6 +847,13 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
         <div class="src">HK$ per share (Table G4). Outlined: our base case.</div>
       </div>
     </div>
+  </div>
+</section>
+<section class="band slide" data-nav="valuation">
+  <div class="wrap">
+    <div class="kick">Valuation</div>
+    <h2>Whose 6%? The gap with the market is the cost of capital</h2>
+    <p class="lead">Since our profits are within 7% of consensus, the gap with the market price comes from the discount rate. These causes can reverse, but not all at once: that is why we separate the three-year value from the 12-month target.</p>
     <div class="whose">
       <div><b>6.0%</b><span>Our WACC: an investor who thinks in renminbi, such as a mainland buyer via Southbound. The long-term anchor.</span></div>
       <div><b>13.1%</b><span>Implied by the price: dollar-based foreign funds add a geopolitical premium, and the consumer sector was de-rated.</span></div>
@@ -765,21 +863,21 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 </section>
 
 <style>
-.scn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+.scn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
 .scn button{text-align:left;padding:18px 20px;border:0;background:#1b1b1d;color:#fff;border-top:5px solid #444;min-height:44px}
 .scn button[aria-pressed=true]{background:#fff;color:#111;border-top-color:var(--red)}
 .scn b{display:block;font:800 clamp(34px,5vw,54px) "Barlow Condensed",sans-serif;line-height:1}
 .scn span{font-size:14px;opacity:.8}
 .prob{display:flex;height:34px;margin-top:10px;font-size:13.5px;font-weight:700}
 .prob div{display:flex;align-items:center;padding-left:10px}
-.sdet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:26px}
+.sdet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:18px}
 .sdet dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0}
-.sdet dt,.sdet dd{padding:10px 0;border-bottom:1px solid #333;margin:0;font-size:15.5px}
+.sdet dt,.sdet dd{padding:7px 0;border-bottom:1px solid #333;margin:0;font-size:15.5px}
 .sdet dt{color:#bdbdbd}.sdet dd{font-weight:700;text-align:right}
 .sdet p{color:#d6d6d6}
 @media(max-width:760px){.scn,.sdet{grid-template-columns:1fr}}
 </style>
-<section class="band" id="scenarios" style="background:var(--blk);color:#fff">
+<section class="band slide" id="scenarios" style="background:var(--blk);color:#fff">
   <div class="wrap">
     <div class="kick" style="color:#ff5566">Scenarios</div>
     <h2>The upside is 6.4 times the downside</h2>
@@ -794,15 +892,15 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 </section>
 
 <style>
-.risk{display:grid;gap:6px;margin-top:14px}
-.risk .r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14.5px;padding:4px 0}
+.risk{display:grid;gap:5px;margin-top:12px}
+.risk .r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 46px;gap:12px;align-items:center;font-size:14px;padding:1px 0;line-height:1.25}
 .risk .t{height:20px;background:var(--bg);position:relative}
 .risk .t i{position:absolute;right:0;top:0;bottom:0;background:var(--ink)}
 .risk .t i.f{background:var(--red)}
-.risk small{color:var(--mute);font-size:13px;display:block}
+.risk small{color:var(--mute);font-size:13px;margin-left:6px}
 .risk .v{font-weight:700;text-align:right}
 .cat{list-style:none;padding:0;margin:14px 0 0;border-left:3px solid var(--red)}
-.cat li{position:relative;padding:0 0 16px 20px}
+.cat li{position:relative;padding:0 0 10px 20px;line-height:1.35}
 .cat li::before{content:"";position:absolute;left:-8px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
 .cat li b{display:block;font-size:14px;color:var(--red2)}
 .cat li span{font-size:15px}
@@ -811,11 +909,11 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
 .brk td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .brk td:last-child{color:var(--red2);font-weight:600}
 </style>
-<section class="band alt" id="risks">
+<section class="band slide alt" id="risks">
   <div class="wrap">
     <div class="kick">Risks and catalysts</div>
     <h2>The largest risk is financial, not operational</h2>
-    <p class="lead">If the Hong Kong and geopolitical discount does not narrow at all, the value falls by about HK$73 per share, against HK$6–11 for each operating risk. That is why we limit the size of the position rather than the rating.</p>
+    <p class="lead">A persistent Hong Kong and geopolitical discount would cost about HK$73 a share, against HK$6–11 for each operating risk. So we limit the position size, not the rating.</p>
     <div class="two">
       <div>
         <h3>Risk register: impact on base value, HK$ per share</h3>
@@ -828,7 +926,13 @@ nav .links a.on{color:#fff;border-bottom-color:#fff}
         <ul class="cat" id="cat"></ul>
       </div>
     </div>
-    <h3 style="margin-top:44px">What would make us change our view</h3>
+  </div>
+</section>
+<section class="band slide" data-nav="risks">
+  <div class="wrap">
+    <div class="kick">Risks and catalysts</div>
+    <h2>What would make us change our view</h2>
+    <p class="lead">The levels at which we would revisit the thesis.</p>
     <div class="scroll"><table class="brk stack" id="brk"></table></div>
   </div>
 </section>
@@ -841,7 +945,7 @@ footer p{font-size:15px}
 footer b{color:#fff}
 @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
 </style>
-<footer class="band">
+<footer class="band slide">
   <div class="wrap">
     <div>
       <h2>BUY · HK$117</h2>
@@ -1096,7 +1200,7 @@ const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
 /* hero track */
 const tsvg=$('trackSvg');
 function drawTrack(){
-  const w=tsvg.clientWidth,nar=w<560,L=nar?8:190,R=w-16,top=10,lh=nar?62:52,lanes=4,h=top+lanes*lh+56;tsvg.style.height=h+'px';
+  const w=tsvg.clientWidth,nar=w<560,L=nar?8:190,R=w-16,top=10,lh=nar?62:46,lanes=4,h=top+lanes*lh+56;tsvg.style.height=h+'px';
   const x=v=>L+(v-55)/(215-55)*(R-L);
   const lanesData=[
     {n:'Market today',from:66.85,to:89.3,dot:82.2,lab:'Price HK$82.20 · 52-week range',range:true},
@@ -1112,11 +1216,12 @@ function drawTrack(){
   lanesData.forEach((d,i)=>{
     const cy=top+i*lh+lh/2+(nar?10:0);
     if(!nar)s+=`<text x="${L-16}" y="${cy+5}" text-anchor="end" fill="#cfcfcf" font-size="14">${d.n}</text>`;
-    if(d.range){s+=`<rect x="${x(d.from)}" y="${cy-5}" width="${x(d.to)-x(d.from)}" height="10" fill="#111" opacity=".55"/><circle cx="${x(d.dot)}" cy="${cy}" r="8" fill="#fff" stroke="#111" stroke-width="3"/>`}
+    const by=nar?cy:cy+6;
+    if(d.range){s+=`<rect x="${x(d.from)}" y="${by-5}" width="${x(d.to)-x(d.from)}" height="10" fill="#111" opacity=".55"/><circle cx="${x(d.dot)}" cy="${by}" r="7" fill="#fff" stroke="#111" stroke-width="3"/>`}
     if(d.arrow){s+=`<line x1="${x(d.from)}" x2="${x(d.to)-10}" y1="${cy}" y2="${cy}" stroke="#111" stroke-width="5"/><path d="M${x(d.to)} ${cy} l-14 -9 v18z" fill="#111"/>`}
     let tx,ty=cy-12,anc='start';
-    if(nar){tx=L+4;ty=top+i*lh+18}else if(d.range){tx=x(d.from);ty=cy-14}else{tx=x(d.to)+12;ty=cy+5;if(tx>R-120){tx=x(d.to)-18;ty=cy-12;anc='end'}}
-    s+=`<text x="${tx}" y="${ty}" text-anchor="${anc}" fill="#fff" font-size="${nar?12.5:14}" font-weight="600">${nar?d.n+': ':''}${d.lab}</text>`;
+    if(nar){tx=L+4;ty=top+i*lh+18}else if(d.range){tx=x(d.from);ty=cy-7}else{tx=x(d.to)+12;ty=cy+5;if(tx>R-120){tx=x(d.to)-18;ty=cy-12;anc='end'}}
+    s+=`<text x="${tx}" y="${ty}" text-anchor="${anc}" fill="#fff" font-size="${nar||d.range?12.5:14}" font-weight="600">${nar?d.n+': ':''}${d.lab}</text>`;
   });
   const ay=top+lanes*lh+24;
   [60,80,100,120,140,160,180,200].forEach(v=>{s+=`<text x="${x(v)}" y="${ay}" text-anchor="middle" fill="#9a9a9a" font-size="13">${v}</text>`});
@@ -1173,7 +1278,7 @@ function scatter(svg,o){
   svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('height',h);svg.innerHTML=s;
 }
 const comp=$('compSvg');
-const drawComp=()=>scatter(comp,{h:380,x0:.12,x1:2.6,y0:10,y1:27.5,xt:[.15,.25,.5,1,2],yt:[10,15,20,25],xl:'Relative market share vs largest rival (log scale)',yl:'Operating margin 2025',vx:[1],
+const drawComp=()=>scatter(comp,{h:330,x0:.12,x1:2.6,y0:10,y1:27.5,xt:[.15,.25,.5,1,2],yt:[10,15,20,25],xl:'Relative market share vs largest rival (log scale)',yl:'Operating margin 2025',vx:[1],
   pts:[{n:'ANTA group',x:1.6,y:23.8,r:26,c:'var(--red)',b:1},{n:'Nike China',x:.62,y:21.1,r:20,c:'var(--ink)',dy:-14},{n:'adidas China',x:.43,y:22.1,r:16,c:'var(--ink)',dy:-12},{n:'Li Ning',x:.46,y:13.2,r:15,c:'var(--grey)'},{n:'Xtep',x:.24,y:14.3,r:10,c:'var(--grey)'},{n:'361 Degrees',x:.2,y:15.9,r:9,c:'var(--grey)',dy:-6},{n:'Amer (Greater China)*',x:.17,y:12.8,r:8,c:'#2f8f6a'}]});
 const roC=new ResizeObserver(drawComp);roC.observe(comp);
 
@@ -1236,7 +1341,7 @@ $('gb').innerHTML=gr.map(([y,a,b])=>`<div class="r"><b>${y}</b><div class="bb"><
 
 /* BCG */
 const bcg=$('bcgSvg');
-const drawBcg=()=>scatter(bcg,{h:380,x0:.08,x1:2.6,y0:0,y1:10.5,xt:[.1,.25,.5,1,2],yt:[0,2,4,6,8,10],xl:'Relative market share vs largest rival (log scale)',yl:'Market growth a year, 2025–35',vx:[1],hy:[5],
+const drawBcg=()=>scatter(bcg,{h:330,x0:.08,x1:2.6,y0:0,y1:10.5,xt:[.1,.25,.5,1,2],yt:[0,2,4,6,8,10],xl:'Relative market share vs largest rival (log scale)',yl:'Market growth a year, 2025–35',vx:[1],hy:[5],
   corners:[['Question marks',0,0],['Stars',1,0],['Dogs',0,1],['Cash cows',1,1]],
   pts:[{n:'ANTA',x:1.2,y:2.4,r:28,c:'#f08d98',b:1},{n:'FILA',x:.97,y:4.5,r:25,c:'var(--grey)',b:1,dy:-30},{n:'Descente',x:1.12,y:8.2,r:9,c:'var(--red)',b:1,dy:-14},{n:'Kolon Sport',x:.6,y:8.2,r:9,c:'#f08d98',b:1,dy:22},{n:'Jack Wolfskin',x:.2,y:8.2,r:9,c:'var(--grey)',b:1,dy:-14},{n:'MAIA ACTIVE',x:.1,y:4.5,r:9,c:'var(--grey)',b:1}]});
 const roB=new ResizeObserver(drawBcg);roB.observe(bcg);
@@ -1299,10 +1404,19 @@ $('cat').innerHTML=cat.map(c=>`<li><b>${c[0]}</b><span>${c[1]}</span></li>`).joi
 const brk=[['Retail growth of the other brands','+20–25% in 2027','Below +10% for two consecutive quarters'],['Retail growth of the ANTA brand','Positive from H2 2027','Negative for four consecutive quarters'],['Group operating margin before grants','About 20.9% in 2027','Below 19% for a full year'],['Cash conversion and accounts','Above 1.0x','Below 0.8x for a year, or three unexplained warning signs'],['Capital allocation','Payout of at least 50%','Deal above RMB 5bn without a minority vote, or payout below 50%']];
 $('brk').innerHTML=`<thead><tr><th>Indicator</th><th>What we expect</th><th>Thesis broken if</th></tr></thead><tbody>${brk.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
 
-/* nav scroll-spy */
+/* slides: nav highlight, dots, wave entrance */
 const links=[...document.querySelectorAll('#navlinks a')];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){const c=$('navlinks');c.scrollTo({left:a.offsetLeft-c.offsetLeft-40,behavior:'smooth'})}})}})},{rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+const slides=[...document.querySelectorAll('.slide')];
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm)document.documentElement.classList.add('anim');
+$('dots').innerHTML=slides.map((sl,i)=>`<button type="button" aria-label="Go to slide ${i+1}"></button>`).join('');
+const dots=[...$('dots').children];
+dots.forEach((d,i)=>d.addEventListener('click',()=>slides[i].scrollIntoView({behavior:rm?'auto':'smooth'})));
+const ioIn=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.18});
+slides.forEach(sl=>ioIn.observe(sl));
+slides[0].classList.add('in');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const i=slides.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',j===i));const nav=e.target.dataset.nav||e.target.id;links.forEach(a=>{const on=a.getAttribute('href')==='#'+nav;a.classList.toggle('on',on);if(on){const c=$('navlinks');c.scrollTo({left:a.offsetLeft-c.offsetLeft-40,behavior:'smooth'})}})})},{rootMargin:'-45% 0px -50% 0px'});
+slides.forEach(sl=>io.observe(sl));
 
 /* redraw svgs on theme change */
 const mo=new MutationObserver(()=>{drawComp();drawBcg()});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
